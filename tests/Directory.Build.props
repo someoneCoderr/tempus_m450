@@ -1,0 +1,21 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />
+    <PackageReference Include="MSTest.TestFramework" Version="4.0.2" />
+    <PackageReference Include="MSTest.TestAdapter" Version="4.0.2" />
+    <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' != 'Tempus.Core.Tests'">
+    <ProjectReference Include="../../Tempus.Web/Tempus.Web.csproj" />
+    <Compile Include="../TestInfrastructure/*.cs" Link="TestInfrastructure/%(Filename)%(Extension)" />
+    <None Include="../../Demodaten/tempus.sqlite3" Link="Demodaten/tempus.sqlite3" CopyToOutputDirectory="PreserveNewest" />
+    <Using Include="Tempus.Tests" />
+  </ItemGroup>
+</Project>
