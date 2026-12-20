@@ -1,0 +1,12 @@
+{
+  "name": "tempus-e2e",
+  "private": true,
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "browser": "playwright-core install chromium --only-shell",
+    "test": "node --test journal.test.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.63.0"
+  }
+}
